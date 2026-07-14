@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Pipeline Summary Dashboard 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: { fontFamily: { sans: ['Inter','Sarabun','sans-serif'] },
+      colors: { cyberblue: { 50:'#f0f5ff',100:'#e0ebff',200:'#beceff',300:'#9cb1ff',400:'#7a94ff',500:'#1e3a8a',600:'#1e40af',700:'#1d4ed8',800:'#1e3a8a',900:'#0f172a' } } } }
+  }
+</script>
+<style>
+  body {
+    background-color:#fafbfc;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(30,58,138,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(30,58,138,0.03) 0%, transparent 40%),
+      linear-gradient(to right, rgba(15,23,42,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,23,42,0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  }
+  .slide-shadow { box-shadow: 0 20px 50px -12px rgba(15,23,42,0.12); }
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:rgba(15,23,42,0.02)}
+  ::-webkit-scrollbar-thumb{background:rgba(30,58,138,0.2);border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(30,58,138,0.4)}
+  input[type=range]{-webkit-appearance:none;height:6px;border-radius:9999px;background:#e2e8f0;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:9999px;background:#1e3a8a;cursor:pointer;box-shadow:0 2px 6px rgba(30,58,138,.4)}
+  .bar-track{background:#f1f5f9;border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;transition:width .4s ease}
+</style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+
+<header class="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4 shadow-sm">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyberblue-800 to-blue-600 flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/20">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-xl tracking-tight text-cyberblue-900 flex items-center gap-2">
+          Executive Pipeline Summary Dashboard 2026
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">สำหรับที่ประชุมผู้บริหารรายสัปดาห์</span>
+        </h1>
+        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 26 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">10 ก.ค. 2026</span></p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <button id="btn-view-all" onclick="filterCategory('All')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200">ทั้งหมด (26)</button>
+      <button id="btn-view-bidding" onclick="filterCategory('Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-red-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Bidding (12)</button>
+      <button id="btn-view-pitching" onclick="filterCategory('Pitching')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-amber-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Pitching (5)</button>
+      <button id="btn-view-nobidding" onclick="filterCategory('No-Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 shadow-sm transition-all duration-200">No-Bidding (9)</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+  <!-- CSV IMPORT SECTION -->
+  <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h3 class="text-sm font-bold text-cyberblue-900 mb-1">📊 Sync Data from Google Sheet (CSV)</h3>
+        <p class="text-[11px] text-slate-600">ทุกสัปดาห์: Export CSV จาก Google Sheet → Upload ที่นี่ → Dashboard จะอัพเดทข้อมูลอัตโนมัติ</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <input type="file" id="csv-input" accept=".csv" class="text-xs px-3 py-2 border border-slate-300 rounded-lg file:mr-2 file:px-3 file:py-1 file:rounded file:border-0 file:bg-blue-600 file:text-white file:font-semibold hover:file:bg-blue-700 cursor-pointer">
+        <button onclick="importCSV()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">Import & Sync</button>
+        <button onclick="downloadCSVTemplate()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">📥 ดาวน์โหลด Template</button>
+      </div>
+    </div>
+    <div id="import-status" class="text-[11px] text-slate-500 mt-3"></div>
+  </div>
+
+  <!-- KPI ROW (ยึดจำนวนจริงทั้งหมดจาก data เสมอ ไม่ผูกกับตัวกรองหมวดหมู่) -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+      <div>
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">มูลค่าโครงการรวมทั้งหมด</span>
+        <span id="kpi-total-real" class="text-2xl font-extrabold text-slate-900 mt-1 block"></span>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+      </div>
+    </div>
+    <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+      <div>
+        <span class="text-xs font-medium text-slate-500 uppercase tracking-wider block">Bidding (ภาครัฐ-เอกชน)</span>
+        <span id="kpi-bidding-count" class="text-2xl font-bold text-red-600 mt-1 block"></span>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v2.184l.772.31A1 1 0 0117.5 7.42v8.16a1 1 0 01-.728.964l-4 1.6A1 1 0 0111.5 17.5V7.42l-2.772-1.11a1 1 0 00-.728 0L4 7.944V4zm2 2V4h8v2H6zm0 4.184l2 .8V16l-2-.8V10.18zm8 .8l-2-.8v5.816l2 .8V10.98z" clip-rule="evenodd" /></svg>
+      </div>
+    </div>
+    <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+      <div>
+        <span class="text-xs font-medium text-slate-500 uppercase tracking-wider block">ลูกค้าเป้าหมายใหม่ (Pitching)</span>
+        <span id="kpi-pitching-count" class="text-2xl font-bold text-amber-600 mt-1 block"></span>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" /></svg>
+      </div>
+    </div>
+    <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+      <div>
+        <span class="text-xs font-medium text-slate-500 uppercase tracking-wider block">ต่อสัญญาโดยตรง (No-Bid)</span>
+        <span id="kpi-nobid-count" class="text-2xl font-bold text-blue-600 mt-1 block"></span>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEALTH SCORE -->
+  <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-sm font-bold text-cyberblue-900">Pipeline Health Score</h3>
+      <span id="health-score" class="text-2xl font-extrabold text-cyberblue-900"></span>
+    </div>
+    <div id="health-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs"></div>
+  </div>
+
+  <!-- PRIORITY ACTIONS -->
+  <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <h3 class="text-sm font-bold text-cyberblue-900 mb-1">Priority Actions — เดือนนี้ (กรกฎาคม 2026) <span id="priority-summary" class="text-cyberblue-700 font-semibold"></span></h3>
+    <p class="text-[11px] text-slate-400 mb-4">โครงการที่ต้องดำเนินการทันทีตามกำหนดการ ณ เดือนปัจจุบัน</p>
+    <div id="priority-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+  </div>
+
+  <!-- UPSALES (ADDITIONAL SERVICE) -->
+  <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-1">
+      <h3 class="text-sm font-bold text-cyberblue-900">Upsales (Additional Service)</h3>
+      <span id="upsales-total" class="text-xs font-bold text-emerald-700"></span>
+    </div>
+    <p class="text-[11px] text-slate-400 mb-4">งานเสริม/ต่อยอดจากลูกค้าเดิม — แยกต่างหาก ไม่นับรวมในมูลค่าพอร์ตโฟลิโอหลักหรือตาราง Master Timeline</p>
+    <div id="upsales-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+  </div>
+
+  <!-- RISK FLAGS -->
+  <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <h3 class="text-sm font-bold text-cyberblue-900 mb-4">Risk Flags — ประเด็นที่ต้องนำเสนอผู้บริหาร</h3>
+    <div id="risk-flags" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+  </div>
+
+  <!-- BREAKDOWNS -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h3 class="text-sm font-bold text-cyberblue-900 mb-4">มูลค่าตามประเภทดีล</h3>
+      <div id="breakdown-group" class="space-y-3"></div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h3 class="text-sm font-bold text-cyberblue-900 mb-4">มูลค่าปิดงาน/Pitching ตามเดือน</h3>
+      <div id="breakdown-month" class="space-y-2"></div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h3 class="text-sm font-bold text-cyberblue-900 mb-4">มูลค่าตามขนาดงาน</h3>
+      <div id="breakdown-size" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MASTER TIMELINE -->
+  <div class="bg-white border border-slate-200 rounded-3xl slide-shadow overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-cyberblue-900 via-blue-600 to-indigo-900 w-full"></div>
+    <div class="p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <div class="text-[10px] font-bold text-cyberblue-800 uppercase tracking-widest flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Strategic Masterplan & Budget Proposal 2026
+          </div>
+          <h2 class="text-2xl font-extrabold text-cyberblue-900 tracking-tight">2026 Pitching & Renewal Master Timeline</h2>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">ปฏิทินยุทธศาสตร์การดำเนินโครงการ: แสดงกรอบการ <span class="text-rose-600 font-semibold">"เตรียมร่าง Deck"</span>, การพิทช์ <span class="text-amber-600 font-semibold">"Pitching"</span> และช่วง <span class="text-blue-600 font-semibold">"เจรจาข้อเสนอ" / "Contract"</span></p>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] font-semibold text-slate-600 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+            <span class="w-3 h-3 rounded-md bg-gradient-to-r from-red-500 to-rose-600"></span>
+            <span>Bidding (Pitching)</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+            <span class="w-3 h-3 rounded-md bg-gradient-to-r from-amber-500 to-orange-600"></span>
+            <span>New Target Pitching</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+            <span class="w-3 h-3 rounded-md bg-gradient-to-r from-blue-500 to-indigo-600"></span>
+            <span>Direct Renewal (เจรจาข้อเสนอ)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto mt-6">
+        <table class="w-full text-left border-collapse min-w-[950px]">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="py-4 px-4 w-[240px] font-bold text-xs uppercase tracking-wider text-slate-400">ชื่อโครงการ & ประเภท</th>
+              <th class="py-4 px-3 w-[150px] font-bold text-xs uppercase tracking-wider text-slate-400 text-right">มูลค่าโครงการ (บาท)</th>
+              <th class="py-4 px-3 w-[60px] text-center font-bold text-xs uppercase tracking-wider text-slate-400">ระดับ</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900 bg-slate-50/50 rounded-t-lg">มิ.ย.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900">ก.ค.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900 bg-slate-50/50">ส.ค.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900">ก.ย.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900 bg-slate-50/50">ต.ค.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900">พ.ย.</th>
+              <th class="py-4 px-2 text-center text-xs font-bold text-cyberblue-900 bg-slate-50/50">ธ.ค.</th>
+            </tr>
+          </thead>
+          <tbody id="timeline-rows" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-400 mt-8 pt-4 border-t border-slate-100 font-medium">
+        <div>* เรียงลำดับตามไทม์ไลน์การดำเนินงาน (เตรียม Deck → Pitching/ปิดงาน) จากเดือนที่ใกล้ที่สุดไปไกลที่สุด</div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyberblue-800"></span>
+          <span>ความลับเฉพาะคณะผู้บริหารระดับสูง</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-cyberblue-900 text-white rounded-2xl p-5 text-xs leading-relaxed">
+    <p class="font-bold mb-1">วิธีอัปเดตข้อมูล</p>
+    <p class="text-blue-100">แดชบอร์ดนี้ใช้ข้อมูลชุดวันที่ 8 ก.ค. 2026 หากมีการเปลี่ยนแปลงสถานะโครงการ มูลค่า กำหนดการ หรือผลการเจรจา แจ้งอัปเดตในแชทได้ทุกครั้ง ระบบจะสร้างไฟล์ฉบับใหม่ให้ทันที เพื่อใช้นำเสนอในที่ประชุมสัปดาห์ถัดไป</p>
+  </div>
+
+</main>
+
+<footer class="w-full border-t border-slate-200/50 bg-white/50 py-4 text-center text-xs text-slate-400 font-medium">
+  <div class="max-w-7xl mx-auto px-4">Executive Pipeline Summary • ความลับเฉพาะคณะผู้บริหารระดับสูง</div>
+</footer>
+
+<script>
+const projectsData = [
+ { id:1, name:'PTTEP', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6634000.00, prepMonths:[6], targetMonths:[7] },
+ { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:2400000.00, prepMonths:[8], targetMonths:[9] },
+ { id:25, name:'กระทรวง พม.', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'จัดทำร่าง TOR'}, customAction:'เร่งจัดทำร่าง TOR ให้แล้วเสร็จภายในเดือนนี้ ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค.' },
+ { id:3, name:'SEC (กลต.)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:1680000.00, prepMonths:[8], targetMonths:[9] },
+ { id:4, name:'Krungthai (ธ.กรุงไทย)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:3447663.60, prepMonths:[8], targetMonths:[10] },
+ { id:5, name:'PRD (กรมประชาสัมพันธ์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:1380000.00, prepMonths:[10], targetMonths:[12] },
+ { id:6, name:'TCP', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:3000000.00, prepMonths:[7], targetMonths:[8] },
+ { id:7, name:'SCG', group:'Bidding', subGroup:'ภาคเอกชน', size:'M', value:4082400.00, prepMonths:[9], targetMonths:[11] },
+ { id:8, name:'Thai Honda', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:1824000.00, prepMonths:[10], targetMonths:[11] },
+ { id:9, name:'Big C', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:2460000.00, prepMonths:[9], targetMonths:[10] },
+ { id:10, name:'กยศ.', group:'Bidding', subGroup:'ภาครัฐ', size:'S', value:465420.00, prepMonths:[9], targetMonths:[10] },
+ { id:11, name:'AOT (ทอท.)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'L', value:3000000.00, prepMonths:[7], targetMonths:[8] },
+ { id:12, name:'สปสช.', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:4200000.00, prepMonths:[7], targetMonths:[8] },
+ { id:13, name:'PTT & OR', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'L', value:17000000.00, prepMonths:[8,9], targetMonths:[10] },
+ { id:14, name:'Krungthai Engagement', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:2000000.00, prepMonths:[9], targetMonths:[11] },
+ { id:15, name:'Central Pattern (CPN)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'XS', value:2200000.00, prepMonths:[10], targetMonths:[11] },
+ { id:16, name:'DPA', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:500000.00, prepMonths:[6], targetMonths:[7], hasContract:true },
+ { id:17, name:'InnovestX', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:1386000.00, prepMonths:[8], targetMonths:[9] },
+ { id:18, name:'Asset Wise', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:1980000.00, prepMonths:[9], targetMonths:[10] },
+ { id:19, name:'GC', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:980000.00, prepMonths:[10], targetMonths:[11] },
+ { id:20, name:'Yamaha Monitor', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:2280000.00, prepMonths:[10], targetMonths:[11] },
+ { id:21, name:'Yamaha Admin', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:1479996.00, prepMonths:[10], targetMonths:[11] },
+ { id:22, name:'Phillip Morris', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:315000.00, prepMonths:[11], targetMonths:[12] },
+ { id:23, name:'Teleperformance', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:225000.00, prepMonths:[11], targetMonths:[12] },
+ { id:24, name:'Happen Next Project', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:320000.00, prepMonths:[11], targetMonths:[12] },
+ { id:25, name:'สปสช. (PR)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4200000.00, prepMonths:[10], targetMonths:[12] }
+];
+
+// Upsales (Additional Service) — งานเสริม/ต่อยอด ไม่นับรวมในมูลค่าพอร์ตโฟลิโอหลัก
+const upsalesData = [
+ { name:'Innovest X', value:250000.00, action:'พิจารณาเริ่มงาน Seeding ช่วงกลางเดือนนี้', note:'ต่อยอดจากสัญญา InnovestX เดิมในพอร์ตหลัก (฿1,386,000)' },
+ { name:'SCGC', value:18000.00, action:'CF Adhoc Report' },
+ { name:'Nestle PR', value:2280000.00, action:'ส่ง Price Proposal PR Online & Offline Competitors' }
+];
+
+const CURRENT_MONTH = 7; // กรกฎาคม 2026 (fixed "as of" date for this snapshot; update by informing changes in chat)
+const monthNames = {6:'มิ.ย.',7:'ก.ค.',8:'ส.ค.',9:'ก.ย.',10:'ต.ค.',11:'พ.ย.',12:'ธ.ค.'};
+let activeFilter = 'All';
+
+function fmt(n){ return '฿' + Math.round(n).toLocaleString('th-TH'); }
+function fmtFull(n){ return '฿' + n.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+function getStatus(p){
+  if (p.targetMonths.includes(CURRENT_MONTH)) return {label: p.group==='No-Bidding' ? 'ปิดสัญญาเดือนนี้' : 'Pitching เดือนนี้', cls:'bg-rose-100 text-rose-700'};
+  if (p.prepMonths.includes(CURRENT_MONTH)) return {label:'เตรียม Deck เดือนนี้', cls:'bg-amber-100 text-amber-700'};
+  if (p.targetMonths.some(m=>m<CURRENT_MONTH)) return p.hasContract ? {label:'ปิดสัญญาแล้ว', cls:'bg-emerald-100 text-emerald-700'} : {label:'เลยกำหนด ต้องตรวจสอบ', cls:'bg-red-200 text-red-800'};
+  if (p.prepMonths.some(m=>m<CURRENT_MONTH) && p.targetMonths.every(m=>m>CURRENT_MONTH)) return {label:'เตรียมพร้อมแล้ว รอ Pitching', cls:'bg-slate-100 text-slate-600'};
+  return {label:'กำลังจะถึง', cls:'bg-slate-50 text-slate-500'};
+}
+
+function sizeBadge(size){
+  switch(size){
+    case 'L': return 'bg-rose-50 text-rose-700 border border-rose-100';
+    case 'M': return 'bg-amber-50 text-amber-700 border border-amber-100';
+    case 'S': return 'bg-blue-50 text-blue-700 border border-blue-100';
+    case 'XS': return 'bg-slate-50 text-slate-700 border border-slate-200';
+    default: return 'bg-slate-50 text-slate-600';
+  }
+}
+
+function filterCategory(cat){
+  activeFilter = cat;
+  const buttons = {All:'btn-view-all', Bidding:'btn-view-bidding', Pitching:'btn-view-pitching', 'No-Bidding':'btn-view-nobidding'};
+  Object.entries(buttons).forEach(([key,id])=>{
+    const btn = document.getElementById(id);
+    if (key===cat){ btn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200'; }
+    else {
+      let color = key==='Bidding'?'text-red-600':key==='Pitching'?'text-amber-600':key==='No-Bidding'?'text-blue-600':'text-slate-700';
+      btn.className = `px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 ${color} hover:bg-slate-50 shadow-sm transition-all duration-200`;
+    }
+  });
+  renderAll();
+}
+
+function renderTopKPIs(){
+  // จำนวนจริงทั้งหมดจาก data เสมอ — ไม่ผูกกับตัวกรองหมวดหมู่ด้านบน
+  const realTotal = projectsData.reduce((s,p)=>s+p.value,0);
+  const biddingCount = projectsData.filter(p=>p.group==='Bidding').length;
+  const pitchingCount = projectsData.filter(p=>p.group==='Pitching').length;
+  const noBidCount = projectsData.filter(p=>p.group==='No-Bidding').length;
+
+  document.getElementById('kpi-total-real').textContent = fmt(realTotal);
+  document.getElementById('kpi-bidding-count').innerHTML = `${biddingCount} <span class="text-sm font-normal text-slate-500">โครงการ</span>`;
+  document.getElementById('kpi-pitching-count').innerHTML = `${pitchingCount} <span class="text-sm font-normal text-slate-500">โครงการ</span>`;
+  document.getElementById('kpi-nobid-count').innerHTML = `${noBidCount} <span class="text-sm font-normal text-slate-500">โครงการ</span>`;
+}
+
+function renderAll(){
+  const data = projectsData.filter(p => activeFilter==='All' || p.group===activeFilter);
+  const total = data.reduce((s,p)=>s+p.value,0);
+
+  renderTopKPIs();
+  renderBreakdownGroup(data, total);
+  renderBreakdownMonth(data);
+  renderBreakdownSize(data, total);
+  renderPriorityActions(data);
+  renderRiskFlags(data, total);
+  renderTimelineTable(data);
+  updateHealthScore(data);
+}
+
+function renderBreakdownGroup(data, total){
+  const groups = ['Bidding','Pitching','No-Bidding'];
+  const colors = {Bidding:'bg-red-500', Pitching:'bg-amber-500', 'No-Bidding':'bg-blue-500'};
+  const el = document.getElementById('breakdown-group');
+  el.innerHTML = '';
+  groups.forEach(g=>{
+    const items = data.filter(p=>p.group===g);
+    const val = items.reduce((s,p)=>s+p.value,0);
+    const pct = total? (val/total*100):0;
+    el.innerHTML += `
+      <div>
+        <div class="flex justify-between text-xs font-semibold mb-1"><span>${g} (${items.length})</span><span>${fmt(val)} • ${pct.toFixed(1)}%</span></div>
+        <div class="bar-track h-2"><div class="bar-fill ${colors[g]}" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+}
+
+function renderBreakdownMonth(data){
+  const el = document.getElementById('breakdown-month');
+  el.innerHTML = '';
+  let maxVal = 0;
+  const rows = [];
+  for (let m=6;m<=12;m++){
+    const val = data.filter(p=>p.targetMonths.includes(m)).reduce((s,p)=>s+p.value,0);
+    const count = data.filter(p=>p.targetMonths.includes(m)).length;
+    rows.push({m,val,count});
+    if (val>maxVal) maxVal = val;
+  }
+  rows.forEach(r=>{
+    const pct = maxVal? (r.val/maxVal*100):0;
+    const isCurrent = r.m===CURRENT_MONTH;
+    el.innerHTML += `
+      <div class="flex items-center gap-2 text-xs">
+        <span class="w-10 font-semibold ${isCurrent?'text-cyberblue-800':'text-slate-500'}">${monthNames[r.m]}${isCurrent?' •':''}</span>
+        <div class="flex-1 bar-track h-3"><div class="bar-fill ${isCurrent?'bg-cyberblue-800':'bg-slate-300'}" style="width:${pct}%"></div></div>
+        <span class="w-24 text-right text-slate-500">${r.count?fmt(r.val):'-'}</span>
+      </div>`;
+  });
+}
+
+function renderBreakdownSize(data, total){
+  const sizes = ['L','M','S','XS'];
+  const colors = {L:'bg-rose-500',M:'bg-amber-500',S:'bg-blue-500',XS:'bg-slate-400'};
+  const el = document.getElementById('breakdown-size');
+  el.innerHTML = '';
+  sizes.forEach(s=>{
+    const items = data.filter(p=>p.size===s);
+    if (items.length===0) return;
+    const val = items.reduce((sum,p)=>sum+p.value,0);
+    const pct = total? (val/total*100):0;
+    el.innerHTML += `
+      <div>
+        <div class="flex justify-between text-xs font-semibold mb-1"><span>${s} (${items.length})</span><span>${fmt(val)} • ${pct.toFixed(1)}%</span></div>
+        <div class="bar-track h-2"><div class="bar-fill ${colors[s]}" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+}
+
+function renderPriorityActions(data){
+  const el = document.getElementById('priority-list');
+  el.innerHTML = '';
+  const active = data.filter(p=>p.targetMonths.includes(CURRENT_MONTH) || p.prepMonths.includes(CURRENT_MONTH))
+                     .sort((a,b)=>b.value-a.value);
+  const activeTotal = active.reduce((s,p)=>s+p.value,0);
+  document.getElementById('priority-summary').textContent = active.length ? `— ${active.length} โครงการ • มูลค่ารวม ${fmt(activeTotal)}` : '';
+  if (active.length===0){
+    el.innerHTML = '<div class="text-xs text-slate-400 col-span-3">ไม่มีโครงการที่ต้องดำเนินการเร่งด่วนในเดือนนี้สำหรับตัวกรองปัจจุบัน</div>';
+    return;
+  }
+  active.forEach(p=>{
+    const isTarget = p.targetMonths.includes(CURRENT_MONTH);
+    const action = p.customAction ? p.customAction : (isTarget
+      ? (p.group==='No-Bidding' ? 'ปิดการเจรจาและเซ็นสัญญาต่ออายุ' : 'เข้าพิทช์/ยื่นข้อเสนอให้สมบูรณ์แบบ')
+      : 'เร่งจัดทำ Deck และซักซ้อมก่อนถึงรอบพิทช์');
+    const badgeColor = p.group==='Bidding'?'bg-red-100 text-red-700':p.group==='Pitching'?'bg-amber-100 text-amber-700':'bg-blue-100 text-blue-700';
+    el.innerHTML += `
+      <div class="border border-slate-100 rounded-xl p-3 bg-slate-50/50">
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-bold text-sm text-cyberblue-900">${p.name}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${p.group}</span>
+        </div>
+        <div class="text-xs text-emerald-700 font-semibold mb-1">${fmt(p.value)}</div>
+        <div class="text-[11px] text-slate-500">${action}</div>
+      </div>`;
+  });
+}
+
+function renderRiskFlags(data, total){
+  const el = document.getElementById('risk-flags');
+  el.innerHTML = '';
+  const flags = [];
+
+  // Concentration
+  const sorted = [...data].sort((a,b)=>b.value-a.value);
+  if (sorted.length){
+    const top = sorted[0];
+    const pct = total? (top.value/total*100):0;
+    if (pct >= 15){
+      flags.push({title:'ความเสี่ยงกระจุกตัวในดีลเดียว', detail:`${top.name} คิดเป็น ${pct.toFixed(1)}% ของพอร์ตทั้งหมด (${fmt(top.value)}) หากดีลนี้หลุด จะกระทบเป้าหมายรายได้อย่างมีนัยสำคัญ ควรมีแผนสำรอง (Plan B) และ multi-thread ผู้มีอำนาจตัดสินใจฝั่งลูกค้า`, cls:'border-rose-200 bg-rose-50'});
+    }
+  }
+
+  // Monthly bottleneck (target)
+  const monthTotals = {};
+  for (let m=6;m<=12;m++){ monthTotals[m] = data.filter(p=>p.targetMonths.includes(m)); }
+  Object.entries(monthTotals).forEach(([m,items])=>{
+    const val = items.reduce((s,p)=>s+p.value,0);
+    if (items.length>=4 || (total && val/total>=0.3)){
+      flags.push({title:`คอขวดช่วงพิทช์/ปิดงาน เดือน${monthNames[m]}`, detail:`มี ${items.length} โครงการ มูลค่ารวม ${fmt(val)} ต้องดำเนินการพร้อมกัน ควรวางแผนกำลังคนและทรัพยากรล่วงหน้าอย่างน้อย 4-6 สัปดาห์`, cls:'border-amber-200 bg-amber-50'});
+    }
+  });
+
+  // Prep crunch
+  const prepTotals = {};
+  for (let m=6;m<=12;m++){ prepTotals[m] = data.filter(p=>p.prepMonths.includes(m)); }
+  Object.entries(prepTotals).forEach(([m,items])=>{
+    if (items.length>=5){
+      const val = items.reduce((s,p)=>s+p.value,0);
+      flags.push({title:`ภาระงานเตรียม Deck สูงสุด เดือน${monthNames[m]}`, detail:`ต้องจัดทำ Deck พร้อมกัน ${items.length} โครงการ (${fmt(val)}) เสี่ยงต่อคุณภาพงานหากไม่จัดสรรทีมงานเฉพาะกิจล่วงหน้า`, cls:'border-blue-200 bg-blue-50'});
+    }
+  });
+
+  // Revenue quality — share of uncertain-win categories
+  const uncertain = data.filter(p=>p.group!=='No-Bidding').reduce((s,p)=>s+p.value,0);
+  const uncertainPct = total? (uncertain/total*100):0;
+  if (uncertainPct >= 70){
+    flags.push({title:'คุณภาพรายได้ — พึ่งพาดีลที่ยังไม่ชนะสูง', detail:`${uncertainPct.toFixed(1)}% ของพอร์ตเป็นดีลที่ต้องแข่งขัน (Bidding/Pitching) มีเพียง ${(100-uncertainPct).toFixed(1)}% เป็นสัญญาต่ออายุที่มั่นใจสูง ควรเร่ง win-rate ของดีลใหญ่และพิจารณาขยายฐาน No-Bidding ระยะยาว`, cls:'border-slate-300 bg-slate-50'});
+  }
+
+  // Overdue check
+  const overdue = data.filter(p=>{
+    const passedTarget = p.targetMonths.some(m=>m<CURRENT_MONTH);
+    return passedTarget && !p.hasContract;
+  });
+  if (overdue.length){
+    flags.push({title:'โครงการเลยกำหนดเป้าหมาย ต้องตรวจสอบสถานะ', detail:overdue.map(p=>p.name).join(', ') + ' — กำหนดพิทช์/ปิดงานผ่านไปแล้วแต่ยังไม่มีการยืนยันผล ควรอัปเดตสถานะจริงผ่านแชท', cls:'border-red-300 bg-red-50'});
+  }
+
+  if (flags.length===0){
+    el.innerHTML = '<div class="text-xs text-slate-400">ไม่พบประเด็นเสี่ยงเร่งด่วนสำหรับตัวกรองปัจจุบัน</div>';
+    return;
+  }
+
+  flags.forEach(f=>{
+    el.innerHTML += `
+      <div class="border rounded-xl p-3 ${f.cls}">
+        <div class="font-bold text-xs text-slate-800 mb-1">${f.title}</div>
+        <div class="text-[11px] text-slate-600 leading-relaxed">${f.detail}</div>
+      </div>`;
+  });
+}
+
+// Render Customized Pills based on Project Type and timeline month (matches original master timeline file)
+function renderTimelinePill(proj, currentMonth, isTarget){
+  let colorClass = '';
+  let text = '';
+  if (proj.group === 'Bidding'){
+    if (isTarget){ colorClass = 'bg-gradient-to-r from-red-500 to-rose-600 text-white font-bold text-[9px] rounded-lg shadow-sm animate-pulse shadow-rose-500/10'; text = 'Pitching'; }
+    else { colorClass = 'bg-rose-50 border border-rose-200/80 text-rose-700 text-[9px] rounded-md font-medium'; text = 'เตรียมร่าง Deck'; }
+  } else if (proj.group === 'Pitching'){
+    if (isTarget){ colorClass = 'bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-[9px] rounded-lg shadow-sm shadow-amber-500/10'; text = 'Pitching'; }
+    else { colorClass = 'bg-amber-50 border border-amber-200/80 text-amber-700 text-[9px] rounded-md font-medium'; text = 'เตรียมร่าง Deck'; }
+  } else { // No-Bidding
+    if (isTarget && proj.hasContract){ colorClass = 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-[9px] rounded-lg shadow-sm shadow-emerald-500/10'; text = 'Contract'; }
+    else { colorClass = 'bg-blue-50 border border-blue-200/80 text-blue-700 text-[9px] rounded-md font-medium'; text = 'เจรจาข้อเสนอ'; }
+  }
+  // Allow per-project per-month label override (e.g. "จัดทำร่าง TOR" instead of generic "เตรียมร่าง Deck")
+  if (!isTarget && proj.monthLabels && proj.monthLabels[currentMonth]) { text = proj.monthLabels[currentMonth]; }
+  return `<div class="py-1 px-1 transition-all duration-300 transform hover:scale-105 ${colorClass}" style="box-shadow:0 4px 10px rgba(0,0,0,0.02);">${text}</div>`;
+}
+
+function renderTimelineTable(data){
+  const el = document.getElementById('timeline-rows');
+  el.innerHTML = '';
+
+  if (data.length===0){
+    el.innerHTML = `<tr><td colspan="10" class="py-12 text-center text-slate-400 font-semibold bg-slate-50/50">ไม่พบข้อมูลโครงการในหมวดหมู่นี้</td></tr>`;
+    return;
+  }
+
+  // Sort by timeline order: earliest month across prep+target first, then earliest target month
+  const sorted = [...data].sort((a,b)=>{
+    const aFirst = Math.min(...a.prepMonths, ...a.targetMonths);
+    const bFirst = Math.min(...b.prepMonths, ...b.targetMonths);
+    if (aFirst !== bFirst) return aFirst - bFirst;
+    const aTarget = Math.min(...a.targetMonths);
+    const bTarget = Math.min(...b.targetMonths);
+    return aTarget - bTarget;
+  });
+
+  sorted.forEach(p=>{
+    let row = `
+      <tr class="hover:bg-slate-50/70 transition-all duration-150">
+        <td class="py-3 px-4">
+          <div class="font-bold text-cyberblue-900">${p.name}</div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-1">
+            <span class="font-semibold text-slate-500">${p.group}</span><span>•</span><span>${p.subGroup}</span>
+          </div>
+        </td>
+        <td class="py-3 px-3 text-right font-semibold text-slate-700">${fmtFull(p.value)}</td>
+        <td class="py-3 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[10px] font-extrabold shadow-sm ${sizeBadge(p.size)}">${p.size}</span></td>`;
+
+    for (let m=6; m<=12; m++){
+      const isPrep = p.prepMonths.includes(m);
+      const isTarget = p.targetMonths.includes(m);
+      const cellClass = (m % 2 === 0) ? 'bg-slate-50/20' : '';
+      row += `<td class="py-3 px-1 text-center relative ${cellClass} min-w-[70px]">${(isPrep||isTarget) ? renderTimelinePill(p, m, isTarget) : ''}</td>`;
+    }
+    row += `</tr>`;
+    el.innerHTML += row;
+  });
+}
+
+function updateHealthScore(data){
+  const total = data.reduce((s,p)=>s+p.value,0);
+
+  // Health score components (0-25 each)
+  const sorted = [...data].sort((a,b)=>b.value-a.value);
+  const topPct = (total && sorted.length) ? (sorted[0].value/total*100) : 0;
+  const concentrationScore = Math.max(0, 25 - Math.max(0, topPct-10)*1.2);
+
+  const monthCounts = [];
+  for (let m=6;m<=12;m++){ monthCounts.push(data.filter(p=>p.targetMonths.includes(m)).length); }
+  const maxMonthCount = Math.max(0,...monthCounts);
+  const bottleneckScore = Math.max(0, 25 - Math.max(0, maxMonthCount-2)*4);
+
+  const uncertainPct = total ? (data.filter(p=>p.group!=='No-Bidding').reduce((s,p)=>s+p.value,0)/total*100) : 0;
+  const qualityScore = Math.max(0, 25 - Math.max(0, uncertainPct-60)*0.6);
+
+  const groupsPresent = new Set(data.map(p=>p.group)).size;
+  const balanceScore = Math.min(25, groupsPresent*8 + 1);
+
+  const totalScore = Math.round(concentrationScore + bottleneckScore + qualityScore + balanceScore);
+  document.getElementById('health-score').textContent = totalScore + '/100';
+  document.getElementById('health-score').className = 'text-2xl font-extrabold ' + (totalScore>=75?'text-emerald-600':totalScore>=55?'text-amber-600':'text-rose-600');
+
+  const rows = [
+    ['ความกระจุกตัวของดีล', concentrationScore, `Top deal = ${topPct.toFixed(1)}% ของพอร์ต`],
+    ['ความหนาแน่นตามเดือน', bottleneckScore, `เดือนที่หนาแน่นสุด = ${maxMonthCount} โครงการ`],
+    ['คุณภาพรายได้ (win-certainty)', qualityScore, `${uncertainPct.toFixed(1)}% เป็นดีลที่ยังไม่ชนะ`],
+    ['ความสมดุลของพอร์ต', balanceScore, `${groupsPresent} ประเภทดีลในมุมมองนี้`]
+  ];
+  document.getElementById('health-breakdown').innerHTML = rows.map(r=>`
+    <div class="flex items-center justify-between">
+      <span class="text-slate-500">${r[0]}</span>
+      <span class="font-semibold text-slate-700">${r[1].toFixed(0)}/25 <span class="text-slate-400 font-normal">— ${r[2]}</span></span>
+    </div>`).join('');
+}
+
+function renderUpsales(){
+  const el = document.getElementById('upsales-list');
+  const total = upsalesData.reduce((s,p)=>s+p.value,0);
+  document.getElementById('upsales-total').textContent = 'รวม ' + fmt(total);
+  el.innerHTML = upsalesData.map(p=>`
+    <div class="border border-slate-100 rounded-xl p-3 bg-violet-50/40">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-bold text-sm text-cyberblue-900">${p.name}</span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">Upsell</span>
+      </div>
+      <div class="text-xs text-emerald-700 font-semibold mb-1">${fmt(p.value)}</div>
+      <div class="text-[11px] text-slate-500">${p.action}</div>
+      ${p.note ? `<div class="text-[10px] text-slate-400 mt-1 italic">${p.note}</div>` : ''}
+    </div>`).join('');
+}
+
+// CSV IMPORT FUNCTIONS
+function importCSV(){
+  const file = document.getElementById('csv-input').files[0];
+  if (!file) { alert('โปรดเลือกไฟล์ CSV ก่อน'); return; }
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      const csv = e.target.result;
+      const lines = csv.split('\n').filter(l=>l.trim());
+      const headers = lines[0].split(',').map(h=>h.trim().toLowerCase());
+
+      // Parse CSV เป็น array of objects
+      const newData = [];
+      for (let i=1; i<lines.length; i++){
+        const cells = lines[i].split(',').map(c=>c.trim());
+        if (cells.length<3) continue;
+
+        const row = {};
+        headers.forEach((h,idx)=>{ row[h] = cells[idx] || ''; });
+
+        const proj = {
+          id: parseInt(row['project id']) || i,
+          name: row['project name'] || '',
+          group: row['group'] || 'Bidding',
+          subGroup: row['subgroup'] || '',
+          size: row['size'] || 'M',
+          value: parseFloat(row['value']) || 0,
+          prepMonths: (row['prep months']||'').split(';').map(m=>parseInt(m)).filter(m=>!isNaN(m)),
+          targetMonths: (row['target months']||'').split(';').map(m=>parseInt(m)).filter(m=>!isNaN(m)),
+          currentStatus: row['current status'] || '',
+          lastUpdated: row['last updated'] || '',
+          logHistory: row['log history'] || '',
+          nextStep: row['next step'] || '',
+          notes: row['notes'] || ''
+        };
+
+        newData.push(proj);
+      }
+
+      if (newData.length===0){ alert('ไม่พบข้อมูลในไฟล์ CSV'); return; }
+
+      // Update global projectsData
+      projectsData.length = 0;
+      projectsData.push(...newData);
+
+      // Refresh UI
+      renderAll();
+      renderUpsales();
+
+      document.getElementById('import-status').innerHTML = `✅ <span class="font-semibold text-emerald-700">Sync สำเร็จ!</span> นำเข้า ${newData.length} โครงการ • วันที่ ${new Date().toLocaleString('th-TH')}`;
+      document.getElementById('csv-input').value = '';
+    } catch(err){
+      alert('เกิดข้อผิดพลาดในการอ่าน CSV: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function downloadCSVTemplate(){
+  const url = '/outputs/2026_pipeline_master_data.csv';
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '2026_pipeline_master_data.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+window.onload = function(){ renderAll(); renderUpsales(); };
+</script>
+</body>
+</html>
