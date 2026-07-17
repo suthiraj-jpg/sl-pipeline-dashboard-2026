@@ -97,7 +97,7 @@
           Executive Pipeline Summary Dashboard 2026
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">สำหรับที่ประชุมผู้บริหารรายสัปดาห์</span>
         </h1>
-        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 26 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">10 ก.ค. 2026</span></p>
+        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 26 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">17 ก.ค. 2026</span></p>
       </div>
     </div>
     <div class="flex items-center gap-2.5 flex-wrap">
@@ -288,7 +288,7 @@
 const projectsData = [
  { id:1, name:'PTTEP', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6634000.00, prepMonths:[6], targetMonths:[7] },
  { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:2400000.00, prepMonths:[8], targetMonths:[9] },
- { id:25, name:'กระทรวง พม.', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'จัดทำร่าง TOR'}, customAction:'เร่งจัดทำร่าง TOR ให้แล้วเสร็จภายในเดือนนี้ ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค.' },
+ { id:25, name:'กระทรวง พม.', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'ก.ค. ทำร่าง TOR'}, customAction:'เตรียม Proposal 70 (Dashboard) เร่งจัดทำร่าง TOR ให้แล้วเสร็จภายในเดือนนี้ ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค.' },
  { id:3, name:'SEC (กลต.)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:1680000.00, prepMonths:[8], targetMonths:[9] },
  { id:4, name:'Krungthai (ธ.กรุงไทย)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:3447663.60, prepMonths:[8], targetMonths:[10] },
  { id:5, name:'PRD (กรมประชาสัมพันธ์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:1380000.00, prepMonths:[10], targetMonths:[12] },
@@ -301,7 +301,7 @@ const projectsData = [
  { id:12, name:'สปสช.', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:4200000.00, prepMonths:[7], targetMonths:[8] },
  { id:13, name:'PTT & OR', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'L', value:17000000.00, prepMonths:[8,9], targetMonths:[10] },
  { id:14, name:'Krungthai Engagement', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:2000000.00, prepMonths:[9], targetMonths:[11] },
- { id:15, name:'Central Pattern (CPN)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'XS', value:2200000.00, prepMonths:[10], targetMonths:[11] },
+ { id:15, name:'Central Pattern (CPN)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'S', value:2200000.00, prepMonths:[10], targetMonths:[11] },
  { id:16, name:'DPA', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:500000.00, prepMonths:[6], targetMonths:[7], hasContract:true },
  { id:17, name:'InnovestX', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:1386000.00, prepMonths:[8], targetMonths:[9] },
  { id:18, name:'Asset Wise', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:1980000.00, prepMonths:[9], targetMonths:[10] },
@@ -310,8 +310,8 @@ const projectsData = [
  { id:21, name:'Yamaha Admin', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:1479996.00, prepMonths:[10], targetMonths:[11] },
  { id:22, name:'Phillip Morris', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:315000.00, prepMonths:[11], targetMonths:[12] },
  { id:23, name:'Teleperformance', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:225000.00, prepMonths:[11], targetMonths:[12] },
- { id:24, name:'Happen Next Project', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:320000.00, prepMonths:[11], targetMonths:[12] },
- { id:25, name:'สปสช. (PR)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4200000.00, prepMonths:[10], targetMonths:[12] }
+ { id:26, name:'Lineman Wongnai', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:580000.00, prepMonths:[7,11], targetMonths:[12], monthLabels:{7:'พบลูกค้า'}, customAction:'Onsite พบลูกค้าสรุปงานครึ่งปีแรก' },
+ { id:27, name:'สปสช. (PR)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4200000.00, prepMonths:[10], targetMonths:[12] }
 ];
 
 // Upsales (Additional Service) — งานเสริม/ต่อยอด ไม่นับรวมในมูลค่าพอร์ตโฟลิโอหลัก
