@@ -98,14 +98,14 @@
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">สำหรับที่ประชุมผู้บริหารรายสัปดาห์</span>
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">โครงสร้างใหม่ (Restructured)</span>
         </h1>
-        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 12 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">1 ส.ค. 2026</span></p>
+        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 13 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">14 ส.ค. 2026</span></p>
       </div>
     </div>
     <div class="flex items-center gap-2.5 flex-wrap">
-      <button id="btn-view-all" onclick="filterCategory('All')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200">ทั้งหมด (12)</button>
+      <button id="btn-view-all" onclick="filterCategory('All')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200">ทั้งหมด (13)</button>
       <button id="btn-view-bidding" onclick="filterCategory('Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-red-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Bidding (7)</button>
       <button id="btn-view-pitching" onclick="filterCategory('Pitching')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-amber-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Pitching (2)</button>
-      <button id="btn-view-nobidding" onclick="filterCategory('No-Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 shadow-sm transition-all duration-200">No-Bidding (3)</button>
+      <button id="btn-view-nobidding" onclick="filterCategory('No-Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 shadow-sm transition-all duration-200">No-Bidding (4)</button>
     </div>
   </div>
 </header>
@@ -278,7 +278,7 @@
 
   <div class="bg-cyberblue-900 text-white rounded-2xl p-5 text-xs leading-relaxed">
     <p class="font-bold mb-1">วิธีอัปเดตข้อมูล</p>
-    <p class="text-blue-100">แดชบอร์ดนี้ใช้ข้อมูลชุดวันที่ 1 ส.ค. 2026 (โครงสร้างพอร์ตปรับใหม่ตามการจัดสรรแอคเค้าล่าสุด) หากมีการเปลี่ยนแปลงสถานะโครงการ มูลค่า กำหนดการ หรือผลการเจรจา แจ้งอัปเดตในแชทได้ทุกครั้ง ระบบจะสร้างไฟล์ฉบับใหม่ให้ทันที เพื่อใช้นำเสนอในที่ประชุมสัปดาห์ถัดไป</p>
+    <p class="text-blue-100">แดชบอร์ดนี้ใช้ข้อมูลชุดวันที่ 14 ส.ค. 2026 (โครงสร้างพอร์ตปรับใหม่ตามการจัดสรรแอคเค้าล่าสุด) หากมีการเปลี่ยนแปลงสถานะโครงการ มูลค่า กำหนดการ หรือผลการเจรจา แจ้งอัปเดตในแชทได้ทุกครั้ง ระบบจะสร้างไฟล์ฉบับใหม่ให้ทันที เพื่อใช้นำเสนอในที่ประชุมสัปดาห์ถัดไป</p>
   </div>
 
 </main>
@@ -290,27 +290,30 @@
 <script>
 const projectsData = [
  { id:1, name:'PTTEP', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6634000.00, prepMonths:[6], targetMonths:[7], lostMonths:[8] },
- { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:2400000.00, prepMonths:[8], targetMonths:[9] },
- { id:25, name:'กระทรวง พม.', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'ก.ค. ทำร่าง TOR'}, customAction:'เตรียม Proposal 70 (Dashboard) เร่งจัดทำร่าง TOR ให้แล้วเสร็จภายในเดือนนี้ ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค. รอนัดหมายเข้าพบ นำเสนอ Proposal 70' },
+ { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:500000.00, prepMonths:[8], targetMonths:[9], customAction:'รอข้อสรุปว่าจะเข้างานนี้ไหม เพื่อ process ทำร่าง TOR ตามกรอบงบประมาณ (โดยลูกค้ายังคงให้เน้นเรื่องการมอนิเตอร์ข่าวรายวันคงเดิม), จัดทำ Deck Pitching' },
+ { id:25, name:'กระทรวง พม.', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'ก.ค. ทำร่าง TOR'}, customAction:'ส่ง Proposal และร่าง TOR ให้แล้ว และรอ Requirement เพิ่มเติมเรื่อง SOW และเข้าไปนำเสนอ Proposal เพื่อสรุป ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค.' },
  { id:4, name:'Krungthai (ธ.กรุงไทย)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:3447663.60, prepMonths:[8], targetMonths:[10] },
- { id:6, name:'TCP', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:3000000.00, prepMonths:[7,8], targetMonths:[9] },
+ { id:6, name:'TCP', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:3000000.00, prepMonths:[7,8], targetMonths:[9], customAction:'สรุปและเตรียม Solutions และเร่งจัดทำ Deck และซักซ้อมก่อนถึงรอบพิทช์' },
  { id:7, name:'SCG', group:'Bidding', subGroup:'ภาคเอกชน', size:'M', value:4082400.00, prepMonths:[9], targetMonths:[11] },
  { id:12, name:'สปสช.', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:4200000.00, prepMonths:[7,8], targetMonths:[9] },
  { id:14, name:'Krungthai Engagement', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:2000000.00, prepMonths:[9], targetMonths:[11] },
  { id:16, name:'DPA', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:500000.00, prepMonths:[6], targetMonths:[7], hasContract:true },
  { id:27, name:'สปสช. (PR)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4200000.00, prepMonths:[10], targetMonths:[12] },
  { id:28, name:'Nestle', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:3720000.00, prepMonths:[1], targetMonths:[2], customAction:'เจรจาข้อเสนอ ม.ค.-ก.พ. 2570 (2027)' },
- { id:29, name:'SCB', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:1506000.00, prepMonths:[1], targetMonths:[2], customAction:'เจรจาข้อเสนอ ม.ค.-ก.พ. 2570 (2027)' }
+ { id:29, name:'SCB', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:1506000.00, prepMonths:[1], targetMonths:[2], customAction:'เจรจาข้อเสนอ ม.ค.-ก.พ. 2570 (2027)' },
+ { id:30, name:'เทเลเพอร์ฟอร์มานซ์ (Engagement)', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:225000.00, prepMonths:[9], targetMonths:[12] }
 ];
 
 // Upsales (Additional Service) — งานเสริม/ต่อยอด ไม่นับรวมในมูลค่าพอร์ตโฟลิโอหลัก
 const upsalesData = [
- { name:'Innovest X', value:100000.00, action:'พิจารณาเริ่มงาน Seeding ช่วงกลางเดือนนี้', note:'ต่อยอดจากสัญญา InnovestX เดิมในพอร์ตหลัก (฿1,386,000)', status:'Close-Win' },
+ { name:'Innovest X', value:100000.00, action:'Confirm เริ่มงานต้นเดือน ส.ค.', note:'ต่อยอดจากสัญญา InnovestX เดิมในพอร์ตหลัก (฿1,386,000)', status:'Close-Win' },
  { name:'SCGC', value:18000.00, action:'CF Adhoc Report', status:'Close-Win' },
  { name:'Nestle PR', value:900000.00, action:'Revise ส่ง Price Proposal PR Online & Offline Competitors ปรับจำนวนลดลง และเสนอราคาใหม่' },
- { name:'AIA', value:2150000.00, action:'Revise ส่ง Price Proposal Event Seminar และเข้าร่วมประชุมนำเสนอแผน ครั้งที่ 2', note:'อีกทางเลือก: ฿900,000 (ขึ้นอยู่กับขอบเขตงานที่ตกลง)' },
- { name:'Yamaha', value:35000.00, action:'ส่ง Price Proposal Campaign Report 2026' },
- { name:'SCG & Nestle', value:0.00, action:'แจ้งปฏิเสธการรับงานจัด Seminar และ Laos and Cambodia Social Monitoring', status:'Declined' }
+ { name:'Nestle PR - Seeding', value:150000.00, action:'Confirm เริ่มงาน Seeding (ซื้อเพิ่มครั้งที่ 2)', status:'Close-Win' },
+ { name:'AIA', value:3050000.00, action:'Revise ส่ง Price Proposal Event Seminar และเข้าร่วมประชุมนำเสนอแผน ครั้งที่ 3' },
+ { name:'Yamaha', value:32000.00, action:'ส่ง Price Proposal Campaign Report 2026', status:'Close-Win' },
+ { name:'SCG & Nestle', value:0.00, action:'แจ้งปฏิเสธการรับงานจัด Seminar และ Laos and Cambodia Social Monitoring', status:'Declined' },
+ { name:'SCB (อีกทีม)', value:0.00, action:'ต้องการให้พัฒนาระบบ Dashboard แสดงผลข้อมูลจาก TikTok ในการติดตามเพจประมาณ 30/50/100 เพื่อดู Performance ในทีม', note:'รอเสนอราคา — ทีม/ขอบเขตงานแยกจากโครงการ SCB หลักในพอร์ต' }
 ];
 
 // ลำดับเดือนตามไทม์ไลน์จริง (มิ.ย.-ธ.ค. 2026 ต่อด้วย ม.ค.-ก.พ. 2570/2027)
@@ -481,8 +484,8 @@ function renderRiskFlags(data, total){
       cls: 'border-rose-200 bg-rose-50'
     },
     {
-      title: 'MOC (กระทรวงพาณิชย์) — แนวโน้มงบประมาณลดลง',
-      detail: 'งบประมาณมีแนวโน้มลดลงจากเดิม 2.4 ล้านบาท ส่งผลต่อกำไรและภาพรวมโครงการ ต้องหารือเรื่อง SOW เพิ่มเติมที่สามารถเพิ่มงบประมาณได้',
+      title: 'MOC (กระทรวงพาณิชย์) — งบประมาณลดลง',
+      detail: 'งบประมาณมีแนวโน้มลดลงเหลือ 500,000 บาท (จากเดิม 2.4 ล้านบาท) ระยะเวลา 11 เดือน (พ.ย. 69 - ก.ย. 70) รอประเมินและสรุปว่าจะเข้าหรือไม่เข้า ลูกค้าให้จัดทำร่าง TOR แล้ว',
       cls: 'border-amber-200 bg-amber-50'
     },
     {
