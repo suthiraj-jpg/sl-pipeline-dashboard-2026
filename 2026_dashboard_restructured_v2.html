@@ -98,12 +98,12 @@
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">สำหรับที่ประชุมผู้บริหารรายสัปดาห์</span>
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">โครงสร้างใหม่ (Restructured)</span>
         </h1>
-        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 13 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">14 ส.ค. 2026</span></p>
+        <p class="text-xs text-slate-500 font-medium">สรุปพอร์ตโฟลิโอโครงการ 15 รายการ • มูลค่ารวมและความเสี่ยงเชิงกลยุทธ์ • ข้อมูล ณ วันที่ <span id="asof-date" class="font-semibold text-slate-700">14 ก.ย. 2026</span></p>
       </div>
     </div>
     <div class="flex items-center gap-2.5 flex-wrap">
-      <button id="btn-view-all" onclick="filterCategory('All')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200">ทั้งหมด (13)</button>
-      <button id="btn-view-bidding" onclick="filterCategory('Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-red-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Bidding (7)</button>
+      <button id="btn-view-all" onclick="filterCategory('All')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-cyberblue-800 text-white shadow-sm transition-all duration-200">ทั้งหมด (15)</button>
+      <button id="btn-view-bidding" onclick="filterCategory('Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-red-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Bidding (9)</button>
       <button id="btn-view-pitching" onclick="filterCategory('Pitching')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-amber-600 hover:bg-slate-50 shadow-sm transition-all duration-200">Pitching (2)</button>
       <button id="btn-view-nobidding" onclick="filterCategory('No-Bidding')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 shadow-sm transition-all duration-200">No-Bidding (4)</button>
     </div>
@@ -134,7 +134,7 @@
       <div>
         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">มูลค่าโครงการรวมทั้งหมด</span>
         <span id="kpi-total-real" class="text-2xl font-extrabold text-slate-900 mt-1 block"></span>
-        <span class="text-[11px] font-semibold text-indigo-600 mt-1 block">Revenue Forecast: ฿27,063,354</span>
+        <span class="text-[11px] font-semibold text-indigo-600 mt-1 block">Revenue Forecast: ฿25,983,354</span>
       </div>
       <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
@@ -180,7 +180,7 @@
 
   <!-- PRIORITY ACTIONS -->
   <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-    <h3 class="text-sm font-bold text-cyberblue-900 mb-1">Priority Actions — เดือนนี้ (สิงหาคม 2026) <span id="priority-summary" class="text-cyberblue-700 font-semibold"></span></h3>
+    <h3 class="text-sm font-bold text-cyberblue-900 mb-1">Priority Actions — เดือนนี้ (กันยายน 2026) <span id="priority-summary" class="text-cyberblue-700 font-semibold"></span></h3>
     <p class="text-[11px] text-slate-400 mb-4">โครงการที่ต้องดำเนินการทันทีตามกำหนดการ ณ เดือนปัจจุบัน</p>
     <div id="priority-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
   </div>
@@ -277,6 +277,87 @@
     </div>
   </div>
 
+  <!-- CLIENTS ENDING CONTRACT -->
+  <div class="bg-white border border-red-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-1 flex-wrap gap-2">
+      <h3 class="text-sm font-bold text-red-700 flex items-center gap-2">🚨 ลูกค้าที่จะยกเลิกสัญญา</h3>
+      <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-700">รวม 25 Projects</span>
+    </div>
+    <p class="text-[11px] text-slate-400 mb-4">โครงการต่อสัญญาที่แจ้งลูกค้าเพื่อยกเลิกสัญญา แบ่งตามรอบปีที่หมดสัญญา</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="border border-red-100 rounded-xl p-4 bg-red-50/40">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-red-800">หมดสัญญารอบปี 2569</span>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white">11 Projects</span>
+        </div>
+        <div class="mb-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-700 font-semibold">✅ แจ้งยกเลิกไปแล้ว: Yamaha (Admin), Yamaha (Monitor), Yamaha (Real Vision), InnovestX</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">GC</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">Phillip Morris</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">Asset Wise</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 text-[11px] font-semibold">✓ Yamaha (Admin)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">ก.ล.ต.</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 text-[11px] font-semibold">✓ InnovestX</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">Thai Honda</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">กยศ.</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 text-[11px] font-semibold">✓ Yamaha (Monitor)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 text-[11px] font-semibold">✓ Yamaha (Real Vision)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200 text-red-700 text-[11px] font-semibold">Big C</span>
+        </div>
+      </div>
+      <div class="border border-orange-100 rounded-xl p-4 bg-orange-50/40">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-orange-800">หมดสัญญารอบปี 2570 - 71</span>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-500 text-white">14 Projects</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">BOT</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">AIA</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Poysian</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">BBL</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Chevron</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Honda Leasing (Monitor)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Mazda (Monitor)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Mazda (Admin)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">DPA</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Land and Houses</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Pruksa</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Honda Leasing (Admin)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Nestle PR</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[11px] font-semibold">Lineman PR</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 border border-slate-200 rounded-xl p-3 bg-slate-50/60">
+      <span class="text-[11px] font-bold text-slate-600">📌 Action: </span>
+      <span class="text-[11px] text-slate-600">กรณีที่ลูกค้าต่อสัญญาตรง (No-Bidding) ติดต่อแจ้งรายละเอียดยกเลิกสัญญาก่อนหมดสัญญา 3 - 4 เดือน เพื่อให้ลูกค้าเตรียมตัวในการจัดหาเจ้าใหม่ และหากมีประเด็นข้อสอบถาม เจรจาและให้ข้อมูลเพิ่มเติม</span>
+    </div>
+    <div class="mt-2 border border-amber-200 rounded-xl p-3 bg-amber-50/60">
+      <span class="text-[11px] font-bold text-amber-700">⚠ Remark: </span>
+      <span class="text-[11px] text-amber-700">กรณีที่ลูกค้า Bidding ไม่แจ้งก่อน แต่จะแจ้งช่วง Bidding ว่ารอบสัญญาใหม่ เราจะไม่เข้ายื่นงาน</span>
+    </div>
+  </div>
+
+  <!-- AI SOLUTIONS PLAN -->
+  <div class="bg-white border border-indigo-200 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-1 flex-wrap gap-2">
+      <h3 class="text-sm font-bold text-indigo-700 flex items-center gap-2">🚀 Plan นำเสนอ AI Solutions</h3>
+      <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Q4 ปี 69 - Q1 ปี 70</span>
+    </div>
+    <p class="text-[11px] text-slate-400 mb-4">รายชื่อลูกค้าเป้าหมายที่วางแผนเข้านำเสนอ AI Solutions เพิ่มเติมในช่วงไตรมาสถัดไป</p>
+    <div class="flex flex-wrap gap-2">
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">SCG Corporate</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">Krungthai</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">SCG Accounting</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">SCB</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">Nestle</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">Yamaha</span>
+      <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[12px] font-semibold">Innovest X</span>
+    </div>
+  </div>
+
   <!-- OTHER -->
   <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
     <h3 class="text-sm font-bold text-cyberblue-900 mb-4">Other</h3>
@@ -286,8 +367,8 @@
         <span class="text-slate-700">PEA MKT, AOT, กลต., OR, MEA</span>
       </div>
       <div class="flex flex-col md:flex-row md:items-start gap-1 md:gap-3">
-        <span class="font-semibold text-slate-500 md:w-48 shrink-0">จัดหาและเตรียมคู่เทียบ</span>
-        <span class="text-slate-700">NO</span>
+        <span class="font-semibold text-slate-500 md:w-48 shrink-0">จัดหาคู่เทียบ</span>
+        <span class="text-slate-700">AFNC (2 เจ้า), ETDA (2 เจ้า), สทนช. (2 เจ้า) — รวม 6 เจ้า</span>
       </div>
       <div class="flex flex-col md:flex-row md:items-start gap-1 md:gap-3">
         <span class="font-semibold text-slate-500 md:w-48 shrink-0">Support</span>
@@ -310,18 +391,20 @@
 <script>
 const projectsData = [
  { id:1, name:'PTTEP', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6634000.00, prepMonths:[6], targetMonths:[7], lostMonths:[8], pinnedOrder:1 },
- { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:465000.00, prepMonths:[8], targetMonths:[9], customAction:'รอข้อสรุปว่าจะเข้างานนี้ไหม เพื่อ process ทำร่าง TOR ตามกรอบงบประมาณ (โดยลูกค้ายังคงให้เน้นเรื่องการมอนิเตอร์ข่าวรายวันคงเดิม), จัดทำ Deck Pitching' },
- { id:25, name:'กระทรวง พม. (6,000,000)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:6355000.00, prepMonths:[7,8], targetMonths:[9], monthLabels:{7:'ก.ค. ทำร่าง TOR'}, customAction:'ส่ง Proposal และร่าง TOR ให้แล้ว และรอ Requirement เพิ่มเติมเรื่อง SOW และเข้าไปนำเสนอ Proposal เพื่อสรุป ก่อนเข้าสู่การเตรียม Deck หลักในเดือน ส.ค.' },
- { id:4, name:'Krungthai (ธ.กรุงไทย)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:3447663.60, prepMonths:[8], targetMonths:[10] },
- { id:6, name:'TCP', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:3000000.00, prepMonths:[7,8], targetMonths:[9], customAction:'สรุปและเตรียม Solutions และเร่งจัดทำ Deck และซักซ้อมก่อนถึงรอบพิทช์', pinnedOrder:2 },
+ { id:2, name:'MOC (กระทรวงพาณิชย์)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:465000.00, prepMonths:[8,9], targetMonths:[10], monthLabels:{8:'ส.ค. ทำร่าง TOR'}, customAction:'จัดทำร่าง TOR ตาม SOW ที่ได้รับการยืนยัน จัดเตรียมร่าง Desk และ รอยื่นงาน' },
+ { id:25, name:'กระทรวง พม. (4,600,000)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4600000.00, prepMonths:[8,9], targetMonths:[10], monthLabels:{8:'ส.ค. ทำร่าง TOR'}, customAction:'แก้ไขร่าง TOR (SOW ตัดงาน Dashboard 1300 ออก) แต่งานอื่นยังคงเดิม และงบเท่าเดิม (ไม่ลด) รวมถึงเร่งจัดทำร่าง Deck และซักซ้อมก่อนถึงรอบพิทช์' },
+ { id:31, name:'กระทรวง พม. (1,770,000)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:1770000.00, prepMonths:[8,9], targetMonths:[10], monthLabels:{8:'ส.ค. ทำร่าง TOR'}, customAction:'แก้ไขร่าง TOR รวมถึงเร่งจัดทำร่าง Deck และซักซ้อมก่อนถึงรอบพิทช์' },
+ { id:4, name:'Krungthai (ธ.กรุงไทย)', group:'Bidding', subGroup:'ภาครัฐ', size:'M', value:3447663.60, prepMonths:[8,9], targetMonths:[10], customAction:'เร่งจัดทำ Deck และซักซ้อมก่อนถึงรอบพิทช์ และเตรียมเข้าไปนำเสนอ AI Solutions และเจรจาเกี่ยวกับงานปีหน้า' },
+ { id:6, name:'TCP', group:'Bidding', subGroup:'ภาคเอกชน', size:'S', value:3000000.00, prepMonths:[8,9], targetMonths:[10], customAction:'สรุปและเตรียม Solutions และเร่งจัดทำ Deck และซักซ้อมก่อนถึงรอบพิทช์', pinnedOrder:2 },
+ { id:32, name:'กรมประชาสัมพันธ์', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:1500000.00, prepMonths:[11], targetMonths:[12] },
  { id:7, name:'SCG', group:'Bidding', subGroup:'ภาคเอกชน', size:'M', value:4082400.00, prepMonths:[9], targetMonths:[11] },
- { id:12, name:'สปสช. (4,100,000)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:4200000.00, prepMonths:[7,8], targetMonths:[9] },
+ { id:12, name:'สปสช. (4,100,000)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'L', value:4200000.00, prepMonths:[7,8], targetMonths:[10] },
  { id:14, name:'Krungthai Engagement (1,800,000)', group:'Pitching', subGroup:'ลูกค้าใหม่เป้าหมาย', size:'M', value:2000000.00, prepMonths:[9], targetMonths:[11], pinnedOrder:3 },
  { id:16, name:'DPA', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'M', value:467290.00, prepMonths:[6], targetMonths:[7], hasContract:true },
  { id:27, name:'สปสช. (PR)', group:'Bidding', subGroup:'ภาครัฐ', size:'L', value:4200000.00, prepMonths:[10], targetMonths:[12], pinnedOrder:4 },
  { id:28, name:'Nestle', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:3720000.00, prepMonths:[1], targetMonths:[2], customAction:'เจรจาข้อเสนอ ม.ค.-ก.พ. 2570 (2027)' },
  { id:29, name:'SCB', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:1506000.00, prepMonths:[1], targetMonths:[2], customAction:'เจรจาข้อเสนอ ม.ค.-ก.พ. 2570 (2027)' },
- { id:30, name:'เทเลเพอร์ฟอร์มานซ์ (Engagement)', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:225000.00, prepMonths:[9], targetMonths:[12] }
+ { id:30, name:'เทเลเพอร์ฟอร์มานซ์ (Engagement)', group:'No-Bidding', subGroup:'ต่อสัญญาโดยตรง', size:'S', value:225000.00, prepMonths:[9], targetMonths:[12], customAction:'เจรจาข้อเสนอต่อสัญญารอบใหม่ อีก 3 เดือน จนถึง ธ.ค. (ปกติต่อสัญญาราย 3 เดือน)' }
 ];
 
 // Upsales (Additional Service) — งานเสริม/ต่อยอด ไม่นับรวมในมูลค่าพอร์ตโฟลิโอหลัก
@@ -330,17 +413,17 @@ const upsalesData = [
  { name:'SCGC', value:18000.00, action:'CF Adhoc Report', status:'Close-Win' },
  { name:'Nestle PR', value:900000.00, action:'Revise ส่ง Price Proposal PR Online & Offline Competitors ปรับจำนวนลดลง และเสนอราคาใหม่' },
  { name:'Nestle PR - Seeding', value:150000.00, action:'Confirm เริ่มงาน Seeding (ซื้อเพิ่มครั้งที่ 2)', status:'Close-Win' },
- { name:'AIA', value:3050000.00, action:'Revise ส่ง Price Proposal Event Seminar และเข้าร่วมประชุมนำเสนอแผน ครั้งที่ 3' },
+ { name:'AIA', value:1970000.00, action:'Confirm เริ่มงาน แต่เนื่องจากอาจจะติดเรื่อง SOW ที่ติดต่อสมาคมมาเป็น Stake Holder แต่อาจจะไม่รับงาน เสนอทางเลือกอื่นไว้เป็นแผนสำรอง และอาจจะมีการปรับแก้ไขราคาใหม่ พร้อมทั้ง Revise ร่างสัญญา', status:'Close-Win' },
  { name:'Yamaha', value:32000.00, action:'ส่ง Price Proposal Campaign Report 2026', status:'Close-Win' },
  { name:'SCG & Nestle', value:0.00, action:'แจ้งปฏิเสธการรับงานจัด Seminar และ Laos and Cambodia Social Monitoring', status:'Declined' },
- { name:'SCB (อีกทีม)', value:0.00, action:'ต้องการให้พัฒนาระบบ Dashboard แสดงผลข้อมูลจาก TikTok ในการติดตามเพจประมาณ 30/50/100 เพื่อดู Performance ในทีม', note:'รอเสนอราคา — ทีม/ขอบเขตงานแยกจากโครงการ SCB หลักในพอร์ต' }
+ { name:'SCB (อีกทีม)', value:0.00, action:'แจ้งปฏิเสธการรับงานเนื่องจากงบประมาณจำกัด (ไม่ถึง 80,000 บาท) ขั้นต่ำเราเริ่มต้นไม่ต่ำกว่า 200,000 บาท — ต้องการให้พัฒนาระบบ Dashboard แสดงผลข้อมูลจาก TikTok ในการติดตามเพจประมาณ 30/50/100 เพื่อดู Performance ในทีม', status:'Declined' }
 ];
 
 // ลำดับเดือนตามไทม์ไลน์จริง (มิ.ย.-ธ.ค. 2026 ต่อด้วย ม.ค.-ก.พ. 2570/2027)
 const MONTH_ORDER = [6,7,8,9,10,11,12,1,2];
 function monthIdx(m){ return MONTH_ORDER.indexOf(m); }
 
-const CURRENT_MONTH = 8; // สิงหาคม 2026 (fixed "as of" date for this snapshot; update by informing changes in chat)
+const CURRENT_MONTH = 9; // กันยายน 2026 (fixed "as of" date for this snapshot; update by informing changes in chat)
 const monthNames = {6:'มิ.ย.',7:'ก.ค.',8:'ส.ค.',9:'ก.ย.',10:'ต.ค.',11:'พ.ย.',12:'ธ.ค.',1:'ม.ค. 70',2:'ก.พ. 70'};
 let activeFilter = 'All';
 
@@ -505,7 +588,7 @@ function renderRiskFlags(data, total){
     },
     {
       title: 'MOC (กระทรวงพาณิชย์) — งบประมาณลดลง',
-      detail: 'งบประมาณมีแนวโน้มลดลงเหลือ 500,000 บาท (จากเดิม 2.4 ล้านบาท) ระยะเวลา 11 เดือน (พ.ย. 69 - ก.ย. 70) รอประเมินและสรุปว่าจะเข้าหรือไม่เข้า ลูกค้าให้จัดทำร่าง TOR แล้ว',
+      detail: 'งบประมาณลดลงเหลือ 500,000 บาท ส่งร่าง TOR ไปแล้ว เป็น Options งาน Daily Report และ Offer Dashboard เนื่องจากลูกค้าขอพิเศษมา (ขาดทุนประมาณ 160,000 บาทต่อปี)',
       cls: 'border-amber-200 bg-amber-50'
     },
     {
