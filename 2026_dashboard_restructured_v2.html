@@ -416,7 +416,8 @@ const upsalesData = [
  { name:'AIA', value:1970000.00, action:'Confirm เริ่มงาน แต่เนื่องจากอาจจะติดเรื่อง SOW ที่ติดต่อสมาคมมาเป็น Stake Holder แต่อาจจะไม่รับงาน เสนอทางเลือกอื่นไว้เป็นแผนสำรอง และอาจจะมีการปรับแก้ไขราคาใหม่ พร้อมทั้ง Revise ร่างสัญญา', status:'Close-Win' },
  { name:'Yamaha', value:32000.00, action:'ส่ง Price Proposal Campaign Report 2026', status:'Close-Win' },
  { name:'SCG & Nestle', value:0.00, action:'แจ้งปฏิเสธการรับงานจัด Seminar และ Laos and Cambodia Social Monitoring', status:'Declined' },
- { name:'SCB (อีกทีม)', value:0.00, action:'แจ้งปฏิเสธการรับงานเนื่องจากงบประมาณจำกัด (ไม่ถึง 80,000 บาท) ขั้นต่ำเราเริ่มต้นไม่ต่ำกว่า 200,000 บาท — ต้องการให้พัฒนาระบบ Dashboard แสดงผลข้อมูลจาก TikTok ในการติดตามเพจประมาณ 30/50/100 เพื่อดู Performance ในทีม', status:'Declined' }
+ { name:'SCB (อีกทีม)', value:0.00, action:'แจ้งปฏิเสธการรับงานเนื่องจากงบประมาณจำกัด (ไม่ถึง 80,000 บาท) ขั้นต่ำเราเริ่มต้นไม่ต่ำกว่า 200,000 บาท — ต้องการให้พัฒนาระบบ Dashboard แสดงผลข้อมูลจาก TikTok ในการติดตามเพจประมาณ 30/50/100 เพื่อดู Performance ในทีม', status:'Declined' },
+ { name:'BOT', value:3980400.00, action:'Upsell ขอราคาเรื่อง Monitoring Service 24hr. และ Report' }
 ];
 
 // ลำดับเดือนตามไทม์ไลน์จริง (มิ.ย.-ธ.ค. 2026 ต่อด้วย ม.ค.-ก.พ. 2570/2027)
@@ -722,7 +723,8 @@ function updateHealthScore(data){
 function renderUpsales(){
   const el = document.getElementById('upsales-list');
   const total = upsalesData.reduce((s,p)=>s+p.value,0);
-  document.getElementById('upsales-total').textContent = 'รวม ' + fmt(total);
+  const closeWinTotal = upsalesData.filter(p=>p.status==='Close-Win').reduce((s,p)=>s+p.value,0);
+  document.getElementById('upsales-total').innerHTML = `รวม ${fmt(total)} <span class="text-emerald-800">• Revenue Close-Win รวม ${fmt(closeWinTotal)}</span>`;
   el.innerHTML = upsalesData.map(p=>{
     let statusBadge = '';
     if (p.status === 'Close-Win') statusBadge = '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Close-Win</span>';
